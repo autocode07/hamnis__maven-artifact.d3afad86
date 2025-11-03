@@ -77,10 +77,6 @@ def main():
         sys.exit(2)
 
     if not len(args):
-        print("No maven coordiantes supplied")
-        usage()
-        sys.exit(2)
-    else:
         options = dict(opts)
 
         base = options.get("-m") or options.get("--maven-repo", "https://repo1.maven.org/maven2")
@@ -103,6 +99,10 @@ def main():
         except RequestException as e:
             print(e.msg)
             sys.exit(1)
+    else:
+        print("No maven coordiantes supplied")
+        usage()
+        sys.exit(2)
 
 
 def usage():
