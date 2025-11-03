@@ -56,12 +56,9 @@ class Artifact(object):
 
     @staticmethod
     def parse(input):
-        parts = input.split(":")
         if len(parts) >= 3:
             g = parts[0]
-            a = parts[1]
             v = parts[len(parts) - 1]
-            t = None
             c = None
             if len(parts) == 4:
                 t = parts[2]
