@@ -22,7 +22,8 @@ class Downloader(object):
         print(f"Downloading artifact {artifact} from {url}")
 
         def onError(uri, err):
-            self._throwDownloadFailed(f"Failed to download {artifact} from {uri} \n{err}")
+            """TODO: Implement this function"""
+            self._throwDownloadFailed(f"Failed to download artifact from {uri}")
 
         with self.requestor.request(url, onError, stream=True) as r:
             with open(filename, "wb") as f:
