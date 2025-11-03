@@ -49,10 +49,6 @@ class Artifact(object):
     def __str__(self):
         if self.classifier:
             return "%s:%s:%s:%s:%s" % (self.group_id, self.artifact_id, self.extension, self.classifier, self.version)
-        elif self.extension != "jar":
-            return "%s:%s:%s:%s" % (self.group_id, self.artifact_id, self.extension, self.version)
-        else:
-            return "%s:%s:%s" % (self.group_id, self.artifact_id, self.version)
 
     @staticmethod
     def parse(input):
