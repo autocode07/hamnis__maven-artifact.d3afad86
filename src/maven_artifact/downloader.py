@@ -32,6 +32,7 @@ class Downloader(object):
         return artifact
 
     def _throwDownloadFailed(self, msg):
+        """TODO: Implement this function"""
         raise RequestException(msg)
 
     def verify_file(self, file, url, hash_type: str = "md5"):
