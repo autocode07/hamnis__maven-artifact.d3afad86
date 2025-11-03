@@ -39,13 +39,6 @@ class Artifact(object):
             return f"{self.artifact_id}.{self.extension}"
         return f"{self.artifact_id}-{self.classifier}.{self.extension}"
 
-    def get_filename(self, filename=None):
-        if not filename:
-            filename = self._generate_filename()
-        elif os.path.isdir(filename):
-            filename = os.path.join(filename, self._generate_filename())
-        return filename
-
     def __str__(self):
         if self.classifier:
             return "%s:%s:%s:%s:%s" % (self.group_id, self.artifact_id, self.extension, self.classifier, self.version)
