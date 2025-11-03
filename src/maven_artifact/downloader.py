@@ -68,41 +68,48 @@ __doc__ = """
 
 
 def main():
+    """TODO: Implement this function"""
     try:
-        opts, args = getopt.getopt(sys.argv[1:], "m:u:p:ht", ["maven-repo=", "username=", "password=", "hash-type="])
+        opts, args = getopt.getopt(sys.argv[1:], "m:u:p:ht:h", 
+                                  ["maven-repo=", "username=", "password=", "hash-type=", "help"])
     except getopt.GetoptError as err:
-        # print help information and exit:
-        print(str(err))  # will print something like "option -a not recognized"
+        print(str(err))
         usage()
         sys.exit(2)
-
-    if not len(args):
-        print("No maven coordiantes supplied")
+    
+    maven_repo = "https://repo.maven.apache.org/maven2"
+    username = None
+    password = None
+    hash_type = "md5"
+    
+    for opt, arg in opts:
+        if opt in ("-m", "--maven-repo"):
+            maven_repo = arg
+        elif opt in ("-u", "--username"):
+            username = arg
+        elif opt in ("-p", "--password"):
+            password = arg
+        elif opt in ("-ht", "--hash-type"):
+            hash_type = arg
+        elif opt in ("-h", "--help"):
+            usage()
+            sys.exit(0)
+    
+    if len(args) < 1:
+        print("Error: Maven coordinate is required")
         usage()
-        sys.exit(2)
-    else:
-        options = dict(opts)
-
-        base = options.get("-m") or options.get("--maven-repo", "https://repo1.maven.org/maven2")
-        username = options.get("-u") or options.get("--username")
-        password = options.get("-p") or options.get("--password")
-        hash_type = options.get("-ht") or options.get("--hash-type", "md5")
-
-        dl = Downloader(base, username, password)
-
-        artifact = Artifact.parse(args[0])
-
-        filename = args[1] if len(args) == 2 else None
-
-        try:
-            if dl.download(artifact, filename, hash_type):
-                sys.exit(0)
-            else:
-                usage()
-                sys.exit(1)
-        except RequestException as e:
-            print(e.msg)
-            sys.exit(1)
+        sys.exit(1)
+    
+    coordinate = args[0]
+    filename = args[1] if len(args) > 1 else None
+    
+    try:
+        artifact = Artifact.parse(coordinate)
+        downloader = Downloader(base=maven_repo, username=username, password=password)
+        downloader.download(artifact, filename=filename, hash_type=hash_type)
+    except Exception as e:
+        print(f"Error: {e}")
+        sys.exit(1)
 
 
 def usage():
