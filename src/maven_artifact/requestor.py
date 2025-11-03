@@ -18,14 +18,3 @@ class Requestor(object):
         if self.username and self.password:
             token = self.username + ":" + self.password
             headers["Authorization"] = "Basic " + base64.b64encode(token.encode()).decode()
-
-        try:
-            response = getattr(requests, method)(url, headers=headers, **kwargs)
-            response.raise_for_status()
-            if onSuccess:
-                return onSuccess(response)
-            return response
-        except Exception as ex:
-            if onFail:
-                return onFail(url, ex)
-            raise
