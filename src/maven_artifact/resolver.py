@@ -4,11 +4,6 @@ from .requestor import RequestException
 
 
 class Resolver(object):
-    def __init__(self, base, requestor):
-        self.requestor = requestor
-        if base.endswith("/"):
-            base = base.rstrip("/")
-        self.base = base
 
     def _find_latest_version_available(self, artifact):
         path = "/%s/maven-metadata.xml" % (artifact.path(False))
